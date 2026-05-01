@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Gestão Ambiental — Café Especial · FEAGRI/UNICAMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:            #ece7d4;
+  --surface:       #f8f4e6;
+  --surface-2:     #ffffff;
+  --border:        #cec4a4;
+  --border-2:      #e2d9c4;
+  --text:          #160e06;
+  --text-mid:      #4a3820;
+  --text-light:    #7a6040;
+
+  --green-deep:    #0a1c06;
+  --green:         #1c4a0a;
+  --green-mid:     #2e7010;
+  --green-hi:      #5a9c20;
+  --green-pale:    #d8edc0;
+
+  --brown:         #3a1a06;
+  --brown-mid:     #7a5030;
+  --sand:          #c4b490;
+  --sand-light:    #e8dfc8;
+
+  --red:           #b82010;   --red-pale:      #fce8e4;
+  --amber:         #b86800;   --amber-pale:    #fdf2d4;
+  --blue:          #1a468c;   --blue-pale:     #dce8f8;
+  --purple:        #562884;   --purple-pale:   #ece4f8;
+  --teal:          #0d6050;   --teal-pale:     #d4f0e8;
+
+  --ra:            #1c6010;   --ra-pale:       #dff0cc;
+  --conama:        #1a468c;   --conama-pale:   #dce8f8;
+  --legal:         #8a5800;   --legal-pale:    #fdf0cc;
+  --iso:           #562884;   --iso-pale:      #ece4f8;
+  --abic:          #0d6050;   --abic-pale:     #d4f0e8;
+  --bsca:          #7a3010;   --bsca-pale:     #f8e4d4;
+
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-mono:    'IBM Plex Mono', 'Courier New', monospace;
+  --f-serif:   'Source Serif 4', Georgia, serif;
+  --r: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--f-serif);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(160,140,100,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,140,100,0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── NAV ───────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem;
+  background: var(--green-deep);
+  border-bottom: 3px solid var(--green-hi);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 54px;
+  gap: 0;
+}
+
+.nav-brand {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green-pale);
+  opacity: 0.55;
+  margin-right: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 2rem;
+}
+
+.nav-steps { display: flex; align-items: center; }
+
+.nav-step { display: flex; align-items: center; }
+
+.nav-dot {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.3);
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.nav-dot.active {
+  background: var(--green-hi);
+  border-color: var(--green-hi);
+  color: var(--green-deep);
+  font-weight: 700;
+}
+.nav-dot.done {
+  background: var(--green-mid);
+  border-color: var(--green-mid);
+  color: #fff;
+}
+
+.nav-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  margin-left: 8px;
+  transition: color 0.25s;
+}
+.nav-label.active { color: var(--green-pale); }
+
+.nav-sep {
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+/* ── SCREENS ─────────────────────────────── */
+.screen { display: none; min-height: calc(100vh - 57px); }
+.screen.visible { display: block; }
+
+/* ── SHARED ──────────────────────────────── */
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 0.8rem;
+}
+
+.btn-next {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  background: var(--green);
+  color: var(--green-pale);
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  opacity: 0.3;
+  pointer-events: none;
+  transition: all 0.2s;
+}
+.btn-next.enabled { opacity: 1; pointer-events: all; }
+.btn-next.enabled:hover {
+  background: var(--green-mid);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(28,74,10,0.3);
+}
+
+.btn-back {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 9px 16px;
+  color: var(--text-light);
+  cursor: pointer;
+  margin-right: 10px;
+  transition: all 0.15s;
+}
+.btn-back:hover { border-color: var(--sand); color: var(--text-mid); }
+
+/* ── SCREEN 1 — MERCADO ──────────────────── */
+.s1-hero {
+  padding: 3rem 2rem 1.5rem;
+  max-width: 840px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.s1-title {
+  font-family: var(--f-display);
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+.s1-title em {
+  font-style: italic;
+  color: var(--green-mid);
+}
+
+.s1-sub {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.72;
+  max-width: 540px;
+  font-weight: 300;
+}
+
+.s1-rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0 0;
+  opacity: 0.6;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 1.5rem 2rem;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.35rem 1.35rem 1.25rem 1.15rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.market-card:hover {
+  border-color: var(--sand);
+  border-left-color: var(--green-mid);
+  box-shadow: 0 4px 20px rgba(10,28,6,0.1);
+  transform: translateY(-1px);
+}
+.market-card.selected {
+  border-color: var(--green-mid);
+  border-left-color: var(--green-hi);
+  background: #eef8e2;
+}
+
+.mc-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 7px;
+}
+
+.mc-title {
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 7px;
+  line-height: 1.2;
+}
+
+.mc-desc {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+
+.mc-examples {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.mc-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--green-pale);
+  color: var(--green);
+}
+.mc-badge.hard { background: var(--red-pale); color: var(--red); }
+.mc-badge.med  { background: var(--amber-pale); color: var(--amber); }
+
+.s1-footer {
+  padding: 0 2rem 2.5rem;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* ── SCREEN 2 — CERTIFICAÇÕES ────────────── */
+.s2-wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.s2-context {
+  background: var(--green-deep);
+  border: 1px solid rgba(90,156,32,0.22);
+  border-radius: var(--r);
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.s2-market-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-hi);
+  margin-bottom: 6px;
+}
+
+.s2-market-name {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: #f8f3e0;
+  margin-bottom: 10px;
+}
+
+.s2-insight {
+  font-family: var(--f-serif);
+  font-size: 13px;
+  color: var(--green-pale);
+  line-height: 1.68;
+  border-left: 2px solid var(--green-hi);
+  padding-left: 12px;
+  opacity: 0.85;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.cert-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.2rem; }
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.1rem;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.cert-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+  border: 1px solid transparent;
+}
+.cert-icon.ra   { background: var(--ra-pale);    border-color: rgba(28,96,16,0.18); }
+.cert-icon.iso  { background: var(--iso-pale);   border-color: rgba(86,40,132,0.18); }
+.cert-icon.leg  { background: var(--legal-pale); border-color: rgba(138,88,0,0.18); }
+.cert-icon.abic { background: var(--abic-pale);  border-color: rgba(13,96,80,0.18); }
+.cert-icon.bsca { background: var(--bsca-pale);  border-color: rgba(122,48,16,0.18); }
+.cert-icon.c4   { background: var(--amber-pale); border-color: rgba(184,104,0,0.18); }
+
+.cert-body { flex: 1; }
+
+.cert-name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+  letter-spacing: 0.03em;
+}
+
+.cert-why {
+  font-size: 12.5px;
+  color: var(--text-mid);
+  line-height: 1.58;
+  margin-bottom: 8px;
+  font-weight: 300;
+}
+
+.cert-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.cert-tag {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.ct-ob  { background: var(--red-pale);    color: var(--red);      border: 1px solid rgba(184,32,16,0.2); }
+.ct-rec { background: var(--green-pale);  color: var(--green);    border: 1px solid rgba(46,112,16,0.2); }
+.ct-opt { background: var(--sand-light);  color: var(--brown-mid); border: 1px solid var(--border); }
+
+.cert-tipo-badge {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+.ct-tipo-ambiental   { background: var(--ra-pale);     color: var(--ra); }
+.ct-tipo-qualidade   { background: var(--bsca-pale);   color: var(--bsca); }
+.ct-tipo-gestao      { background: var(--blue-pale);   color: var(--blue); }
+.ct-tipo-compulsoria { background: var(--red-pale);    color: var(--red); }
+
+.real-cases {
+  background: var(--green-deep);
+  border: 1px solid rgba(90,156,32,0.18);
+  border-radius: var(--r);
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.real-cases-title {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-hi);
+  margin-bottom: 10px;
+}
+
+.case-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(90,156,32,0.1);
+}
+.case-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.case-name {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green-pale);
+  min-width: 130px;
+  flex-shrink: 0;
+}
+
+.case-certs {
+  font-size: 12px;
+  color: rgba(216,237,192,0.68);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ── SCREEN 3 — ROTEIRO ──────────────────── */
+.s3-wrap { max-width: 840px; margin: 0 auto; padding: 2rem; }
+
+.roadmap-header { margin-bottom: 1.25rem; }
+
+.cost-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 6px 14px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--text-mid);
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+
+.progress-global {
+  background: var(--sand-light);
+  border-radius: 2px;
+  height: 5px;
+  margin: 10px 0 4px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-global::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg,transparent 0,transparent 19px,rgba(150,120,70,0.12) 19px,rgba(150,120,70,0.12) 20px);
+}
+.progress-global-fill {
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--green-hi) 100%);
+  transition: width 0.4s ease;
+  position: relative; z-index: 1;
+}
+
+.s3-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.s3-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  border-top: 3px solid var(--green-mid);
+}
+
+.s3-stat-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+
+.s3-stat-val {
+  font-family: var(--f-mono);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.s3-stat-sub {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  color: var(--text-light);
+  letter-spacing: 0.03em;
+}
+
+/* Phases */
+.phase {
+  margin-bottom: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.p1 { border-left: 3px solid var(--red); }
+.p2 { border-left: 3px solid var(--amber); }
+.p3 { border-left: 3px solid var(--green-mid); }
+.p4 { border-left: 3px solid var(--blue); }
+
+.phase-header {
+  padding: 11px 16px 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.phase-header:hover { background: var(--sand-light); }
+
+.phase-num {
+  width: 30px; height: 30px;
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.p1 .phase-num { background: var(--red-pale);    color: var(--red);   border: 1px solid rgba(184,32,16,0.22); }
+.p2 .phase-num { background: var(--amber-pale);  color: var(--amber); border: 1px solid rgba(184,104,0,0.22); }
+.p3 .phase-num { background: var(--green-pale);  color: var(--green); border: 1px solid rgba(46,112,16,0.22); }
+.p4 .phase-num { background: var(--blue-pale);   color: var(--blue);  border: 1px solid rgba(26,70,140,0.22); }
+
+.phase-meta { flex: 1; }
+
+.phase-title {
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.phase-sub {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--text-light);
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+.phase-cost {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--text-mid);
+  background: var(--sand-light);
+  padding: 3px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.chevron { display: inline-block; transition: transform 0.2s; font-size: 11px; color: var(--text-light); margin-left: 6px; }
+
+.phase-items { border-top: 1px solid var(--border-2); display: none; }
+.phase-items.open { display: block; }
+
+.pitem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 16px 10px 18px;
+  border-bottom: 1px solid var(--border-2);
+  transition: background 0.1s;
+}
+.pitem:last-child { border-bottom: none; }
+.pitem:hover { background: rgba(195,175,130,0.04); }
+.pitem.done { opacity: 0.48; }
+
+.pchk {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--sand);
+  border-radius: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  transition: all 0.15s;
+}
+.pchk.checked { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
+
+.pitem-body { flex: 1; }
+
+.pitem-title {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+  letter-spacing: 0.02em;
+}
+.done .pitem-title { text-decoration: line-through; color: var(--text-light); }
+
+.pitem-how {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+  line-height: 1.52;
+  font-weight: 300;
+}
+
+.pitem-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.ptag {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.pt-ob   { background: var(--red-pale);    color: var(--red); }
+.pt-ra   { background: var(--ra-pale);     color: var(--ra); }
+.pt-iso  { background: var(--iso-pale);    color: var(--iso); }
+.pt-leg  { background: var(--legal-pale);  color: var(--legal); }
+.pt-abic { background: var(--abic-pale);   color: var(--abic); }
+.pt-bsca { background: var(--bsca-pale);   color: var(--bsca); }
+.pt-c4   { background: var(--amber-pale);  color: var(--amber); }
+
+/* ── SCREEN 4 — INDICADORES ──────────────── */
+.s4-wrap { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+.s4-header { margin-bottom: 1.5rem; }
+
+.s4-title {
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.s4-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.68;
+  max-width: 600px;
+  font-weight: 300;
+}
+
+.s4-market-banner {
+  background: var(--green-deep);
+  border: 1px solid rgba(90,156,32,0.22);
+  border-radius: var(--r);
+  padding: 11px 18px;
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.s4-market-banner-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  color: var(--green-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.s4-market-banner-name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: #f8f3e0;
+}
+
+.s4-market-banner-count {
+  margin-left: auto;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--green-hi);
+  background: rgba(90,156,32,0.12);
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(90,156,32,0.2);
+}
+
+.s4-filters {
+  display: flex; gap: 6px;
+  margin-bottom: 1.25rem;
+  overflow-x: auto; padding-bottom: 4px;
+}
+
+.s4-filter {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--text-light);
+  transition: all 0.15s;
+}
+.s4-filter:hover { border-color: var(--sand); color: var(--text-mid); }
+.s4-filter.active { background: var(--green); border-color: var(--green); color: var(--green-pale); }
+
+.s4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.ind-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.05rem;
+  border-top: 3px solid var(--border);
+}
+.ind-card.src-ra     { border-top-color: var(--ra); }
+.ind-card.src-conama { border-top-color: var(--conama); }
+.ind-card.src-legal  { border-top-color: var(--legal); }
+.ind-card.src-iso    { border-top-color: var(--iso); }
+
+.ind-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 10px; margin-bottom: 10px;
+}
+
+.ind-name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.ind-src-badge {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.src-ra .ind-src-badge     { background: var(--ra-pale);     color: var(--ra); }
+.src-conama .ind-src-badge { background: var(--conama-pale); color: var(--conama); }
+.src-legal .ind-src-badge  { background: var(--legal-pale);  color: var(--legal); }
+.src-iso .ind-src-badge    { background: var(--iso-pale);    color: var(--iso); }
+
+.ind-rows { display: flex; flex-direction: column; gap: 6px; }
+
+.ind-row { display: flex; gap: 8px; }
+
+.ind-row-label {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  min-width: 70px;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+
+.ind-row-val {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.45;
+  flex: 1;
+  font-weight: 300;
+}
+
+.ind-row-val.limit {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.ind-lab-warn {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 10px;
+  background: var(--amber-pale);
+  border: 1px solid rgba(184,104,0,0.18);
+  border-radius: 2px;
+  padding: 6px 10px;
+}
+.ind-lab-warn-icon { font-size: 12px; flex-shrink: 0; }
+.ind-lab-warn-text {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--amber);
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.app-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.app-table th {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 4px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.app-table td {
+  font-size: 11px;
+  padding: 4px 6px;
+  color: var(--text-mid);
+  border-bottom: 1px solid var(--border-2);
+}
+
+.s4-sources {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.1rem 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.s4-sources-title {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.s4-source-item {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.65;
+  margin-bottom: 6px;
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+  font-weight: 300;
+}
+.s4-source-item:last-child { margin-bottom: 0; }
+
+/* Section headings injected as h2 */
+.screen h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* Accessibility focus */
+button:focus-visible {
+  outline: 2px solid var(--green-hi);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .market-grid  { grid-template-columns: 1fr; }
+  .s3-stats     { grid-template-columns: 1fr 1fr; }
+  .s4-grid      { grid-template-columns: 1fr; }
+  .nav-label    { display: none; }
+  .nav-brand    { display: none; }
+  .s1-hero, .s2-wrap, .s3-wrap, .s4-wrap { padding: 1.25rem; }
+  .market-grid { padding: 0.75rem 1.25rem 1.25rem; }
+  .s1-hero { padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <span class="nav-brand">FEAGRI / UNICAMP — Protocolo de Gestão Ambiental</span>
+  <div class="nav-steps">
+    <div class="nav-step">
+      <div class="nav-dot active" id="nd1">1</div>
+      <span class="nav-label active" id="nl1">Mercado</span>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-step">
+      <div class="nav-dot" id="nd2">2</div>
+      <span class="nav-label" id="nl2">Certificações</span>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-step">
+      <div class="nav-dot" id="nd3">3</div>
+      <span class="nav-label" id="nl3">Roteiro</span>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-step">
+      <div class="nav-dot" id="nd4">4</div>
+      <span class="nav-label" id="nl4">Indicadores</span>
+    </div>
+  </div>
+</div>
+
+<!-- TELA 1 — MERCADO -->
+<div class="screen visible" id="s1">
+  <div class="s1-hero">
+    <p class="eyebrow">Protocolo de gestão ambiental — café especial · FEAGRI/UNICAMP</p>
+    <h1 class="s1-title">Onde você quer<br><em>vender seu café?</em></h1>
+    <p class="s1-sub">A certificação não é uma escolha do produtor — é uma exigência do comprador. Escolha o mercado-alvo e descubra as certificações, o roteiro de adequação e os indicadores ambientais que você precisa monitorar.</p>
+    <hr class="s1-rule">
+  </div>
+  <div class="market-grid">
+    <div class="market-card" id="mc0" onclick="selectMarket(0)">
+      <span class="mc-badge">entrada</span>
+      <p class="mc-label">Perfil A</p>
+      <p class="mc-title">Mercado nacional</p>
+      <p class="mc-desc">Torrefadoras locais, supermercados, cafeterias regionais. Foco em pureza, qualidade e rastreabilidade do grão.</p>
+      <p class="mc-examples">Ex.: torrefadoras regionais, redes de supermercado</p>
+    </div>
+    <div class="market-card" id="mc1" onclick="selectMarket(1)">
+      <span class="mc-badge med">intermediário</span>
+      <p class="mc-label">Perfil B</p>
+      <p class="mc-title">Exportação Europa e EUA</p>
+      <p class="mc-desc">Importadores e traders que exigem rastreabilidade e sustentabilidade ambiental comprovadas.</p>
+      <p class="mc-examples">Ex.: Alemanha, Itália, Estados Unidos</p>
+    </div>
+    <div class="market-card" id="mc2" onclick="selectMarket(2)">
+      <span class="mc-badge med">intermediário</span>
+      <p class="mc-label">Perfil C</p>
+      <p class="mc-title">Especialidade e leilões</p>
+      <p class="mc-desc">Cafés com pontuação Q-grader acima de 80 pontos. Comprador paga prêmio por origem, processo e rastreabilidade total.</p>
+      <p class="mc-examples">Ex.: leilões BSCA, importadores de specialty</p>
+    </div>
+    <div class="market-card" id="mc3" onclick="selectMarket(3)">
+      <span class="mc-badge hard">avançado</span>
+      <p class="mc-label">Perfil D</p>
+      <p class="mc-title">Grandes torrefadores globais</p>
+      <p class="mc-desc">Nestlé, Starbucks, Illy, JDE. Programas próprios com auditoria rigorosa e múltiplas certificações simultâneas.</p>
+      <p class="mc-examples">Ex.: Daterra, EXPOCACCER, Fazenda Camocim</p>
+    </div>
+  </div>
+  <div class="s1-footer">
+    <button class="btn-next" id="btn1" onclick="goTo2()">Ver certificações necessárias →</button>
+  </div>
+</div>
+
+<!-- TELA 2 — CERTIFICAÇÕES -->
+<div class="screen" id="s2">
+  <div class="s2-wrap">
+    <p class="eyebrow">passo 2 de 4</p>
+    <h2 style="font-size:22px;margin-bottom:1.25rem">Certificações necessárias</h2>
+    <div class="s2-context" id="s2-context"></div>
+    <div class="cert-list" id="cert-list"></div>
+    <div class="real-cases" id="real-cases"></div>
+    <div>
+      <button class="btn-back" onclick="goTo1()">← voltar</button>
+      <button class="btn-next enabled" onclick="goTo3()">Ver roteiro de adequação →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TELA 3 — ROTEIRO -->
+<div class="screen" id="s3">
+  <div class="s3-wrap">
+    <p class="eyebrow">passo 3 de 4</p>
+    <div class="roadmap-header">
+      <h2 style="font-size:22px;margin-bottom:6px">Roteiro de adequação</h2>
+      <p style="font-size:13px;color:var(--text-light);margin-bottom:8px;font-family:var(--f-mono);letter-spacing:0.04em">Organizado por prioridade — comece pela fase 1.</p>
+      <div class="cost-total" id="cost-total"></div>
+    </div>
+    <div class="progress-global"><div class="progress-global-fill" id="s3-bar" style="width:0%"></div></div>
+    <p style="font-family:var(--f-mono);font-size:10px;color:var(--text-light);margin-bottom:1.1rem;letter-spacing:0.06em" id="s3-prog-label">0 de 0 itens concluídos</p>
+    <div class="s3-stats" id="s3-stats"></div>
+    <div id="phases"></div>
+    <div style="margin-top:1rem">
+      <button class="btn-back" onclick="goTo2()">← voltar</button>
+      <button class="btn-next enabled" onclick="goTo4()">Ver indicadores de monitoramento →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TELA 4 — INDICADORES -->
+<div class="screen" id="s4">
+  <div class="s4-wrap">
+    <p class="eyebrow">passo 4 de 4</p>
+    <div class="s4-header">
+      <h2 class="s4-title">Indicadores ambientais de monitoramento</h2>
+      <p class="s4-desc">O que monitorar, como medir, com qual frequência e qual o limite exigido — organizado pelo seu mercado-alvo.</p>
+    </div>
+    <div class="s4-market-banner" id="s4-banner"></div>
+    <div class="s4-filters" id="s4-filters"></div>
+    <div class="s4-grid" id="s4-grid"></div>
+    <div class="s4-sources">
+      <p class="s4-sources-title">Fontes primárias</p>
+      <p class="s4-source-item">🌿 <strong>Rainforest Alliance</strong> — Anexo de Indicador v1.0 (out/2025). Disponível em: knowledge.rainforest-alliance.org/docs/pt</p>
+      <p class="s4-source-item">💧 <strong>CONAMA 430/2011</strong> — Condições e padrões de lançamento de efluentes. Disponível em: mma.gov.br/conselho-nacional-do-meio-ambiente</p>
+      <p class="s4-source-item">⚖️ <strong>Lei 12.651/2012</strong> — Código Florestal Brasileiro. Disponível em: planalto.gov.br</p>
+      <p class="s4-source-item">🏗️ <strong>ISO 14001:2015</strong> — Sistemas de gestão ambiental — Requisitos com orientações para uso. NBR ISO 14001. ABNT, 2015.</p>
+      <p class="s4-source-item">✦ <strong>4C Code of Conduct v2.0</strong> — Common Code for the Coffee Community. Disponível em: 4coffees.org</p>
+    </div>
+    <div style="margin-top:1.25rem">
+      <button class="btn-back" onclick="goTo3()">← voltar ao roteiro</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedMarket = null;
+let s3checked = {};
+let openPhases = {};
+let activeFilter = 'todos';
+
+// ── INDICATORS DATA ──────────────────────────────────────────────
+const ALL_INDICATORS = [
+  // VEGETAÇÃO — RA
+  {
+    id:'v1', tema:'vegetacao', temaLabel:'Vegetação',
+    nome:'Cobertura de vegetação natural',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'% da área total da fazenda',
+    freq:'Anual',
+    como:'Medir polígono via app SIGEF Rural (gratuito) ou Google Earth Pro. Calcular área de vegetação ÷ área total × 100.',
+    limite:'Mín. 10% da área total (15% para culturas tolerantes à sombra como café)',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'v2', tema:'vegetacao', temaLabel:'Vegetação',
+    nome:'Nº de espécies de árvores de sombra',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'número de espécies por fazenda',
+    freq:'Anual',
+    como:'Levantamento florístico por talhão. Identificar espécies e registrar em planilha. Priorizar espécies nativas.',
+    limite:'Sem threshold prescrito — monitoramento para melhoria contínua',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'v3', tema:'vegetacao', temaLabel:'Vegetação',
+    nome:'Densidade de árvores de sombra',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'árvores por hectare (árv/ha)',
+    freq:'Anual',
+    como:'Contagem direta por parcela amostral (ex.: 25×25m) e extrapolação para o talhão. Registrar em planilha por talhão.',
+    limite:'Sem threshold prescrito — monitoramento para melhoria contínua',
+    lab:false, mercados:[1,2,3]
+  },
+  // ÁGUA — RA
+  {
+    id:'a1', tema:'agua', temaLabel:'Água',
+    nome:'Consumo de água para irrigação',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros por ano (L/ano)',
+    freq:'Mensal (acumulado anual)',
+    como:'Instalar hidrômetro na entrada do sistema de irrigação. Registrar leitura mensal em planilha e somar ao fim do ano.',
+    limite:'Sem limite prescrito — registrar para monitorar eficiência e redução ano a ano',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'a2', tema:'agua', temaLabel:'Água',
+    nome:'Consumo de água no beneficiamento',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros por ano (L/ano)',
+    freq:'Por lote processado (acumulado anual)',
+    como:'Instalar hidrômetro na entrada do beneficiamento. Registrar consumo por lote (litros por saca beneficiada) e anual.',
+    limite:'Sem limite prescrito — meta de redução progressiva por safra',
+    lab:false, mercados:[1,2,3]
+  },
+  // EFLUENTES — CONAMA 430
+  {
+    id:'e1', tema:'efluentes', temaLabel:'Efluentes',
+    nome:'pH do efluente do beneficiamento',
+    src:'conama', srcLabel:'CONAMA 430/2011',
+    unidade:'pH (escala 0–14)',
+    freq:'A cada beneficiamento',
+    como:'Fita de pH ou medidor portátil (< R$ 50 em casas agropecuárias). Coletar amostra da saída do sistema de tratamento.',
+    limite:'pH entre 5 e 9 (art. 16, I-a)',
+    lab:false, mercados:[0,1,2,3]
+  },
+  {
+    id:'e2', tema:'efluentes', temaLabel:'Efluentes',
+    nome:'Temperatura do efluente',
+    src:'conama', srcLabel:'CONAMA 430/2011',
+    unidade:'°C',
+    freq:'A cada beneficiamento',
+    como:'Termômetro simples na saída do sistema de tratamento. Registrar em planilha por lote.',
+    limite:'< 40°C (art. 16, I-b)',
+    lab:false, mercados:[0,1,2,3]
+  },
+  {
+    id:'e3', tema:'efluentes', temaLabel:'Efluentes',
+    nome:'DBO — Demanda Bioquímica de Oxigênio',
+    src:'conama', srcLabel:'CONAMA 430/2011',
+    unidade:'% de remoção',
+    freq:'Anual (ou por safra)',
+    como:'Requer laboratório credenciado pelo INMETRO. Amostras coletadas antes e após tratamento. Contatar EMATER ou SEBRAE para indicação de laboratórios.',
+    limite:'Remoção mínima de 60% de DBO (art. 16, I-g)',
+    lab:true, mercados:[0,1,2,3]
+  },
+  {
+    id:'e4', tema:'efluentes', temaLabel:'Efluentes',
+    nome:'Óleos minerais no efluente',
+    src:'conama', srcLabel:'CONAMA 430/2011',
+    unidade:'mg/L',
+    freq:'Anual (ou por safra)',
+    como:'Requer laboratório credenciado pelo INMETRO. Relevante quando há uso de maquinário no beneficiamento.',
+    limite:'Até 20 mg/L (art. 16, I-e)',
+    lab:true, mercados:[0,1,2,3]
+  },
+  {
+    id:'e5', tema:'efluentes', temaLabel:'Efluentes',
+    nome:'Materiais sedimentáveis',
+    src:'conama', srcLabel:'CONAMA 430/2011',
+    unidade:'mL/L em 1h (cone Imhoff)',
+    freq:'Anual (ou por safra)',
+    como:'Cone Imhoff disponível em lojas de material para análise (~R$ 80). Coletar amostra do efluente tratado, aguardar 1h e medir sedimento.',
+    limite:'Até 1 mL/L em 1h no cone Imhoff (art. 16, I-c)',
+    lab:false, mercados:[0,1,2,3]
+  },
+  // INSUMOS — RA
+  {
+    id:'i1', tema:'insumos', temaLabel:'Insumos',
+    nome:'Fertilizantes orgânicos aplicados',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros ou kg por ano',
+    freq:'Por aplicação (acumulado anual)',
+    como:'Caderneta de campo + nota fiscal de compra. Registrar produto, data, área aplicada e quantidade por talhão.',
+    limite:'Sem limite prescrito — registrar para demonstrar substituição progressiva de fertilizantes sintéticos',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'i2', tema:'insumos', temaLabel:'Insumos',
+    nome:'Fertilizantes inorgânicos (sintéticos) aplicados',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros ou kg por ano',
+    freq:'Por aplicação (acumulado anual)',
+    como:'Caderneta de campo + receituário agronômico + nota fiscal. Separar por produto (NPK, ureia etc.).',
+    limite:'Sem limite prescrito — meta de redução progressiva; uso justificado por análise de solo',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'i3', tema:'insumos', temaLabel:'Insumos',
+    nome:'Pesticidas aplicados (por categoria)',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros ou kg por ano por categoria (inseticida, fungicida, herbicida, raticida)',
+    freq:'Por aplicação (acumulado anual)',
+    como:'Receituário agronômico obrigatório para cada aplicação. Registrar em caderneta separando por categoria e produto ativo.',
+    limite:'Apenas produtos registrados no MAPA. Produtos da lista proibida RA = reprovação imediata na auditoria',
+    lab:false, mercados:[1,2,3]
+  },
+  // ENERGIA — RA
+  {
+    id:'en1', tema:'energia', temaLabel:'Energia',
+    nome:'Consumo de combustíveis fósseis',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'litros por ano (gasolina, diesel, GLP)',
+    freq:'Mensal (acumulado anual)',
+    como:'Planilha de abastecimento com data, quantidade e equipamento abastecido. Guardar cupons fiscais.',
+    limite:'Sem limite prescrito — monitoramento para identificar oportunidades de redução e substituição',
+    lab:false, mercados:[1,2,3]
+  },
+  {
+    id:'en2', tema:'energia', temaLabel:'Energia',
+    nome:'Consumo de eletricidade',
+    src:'ra', srcLabel:'RA — Indicador v1.0',
+    unidade:'kWh por ano',
+    freq:'Mensal (via fatura)',
+    como:'Leitura do medidor ou fatura da concessionária. Registrar mensalmente e calcular total anual. Separar se possível por uso (beneficiamento, irrigação, instalações).',
+    limite:'Sem limite prescrito — registrar fonte de energia renovável se houver (solar, eólica)',
+    lab:false, mercados:[1,2,3]
+  },
+  // CONFORMIDADE LEGAL — Código Florestal
+  {
+    id:'l1', tema:'legal', temaLabel:'Conformidade legal',
+    nome:'Reserva Legal averbada',
+    src:'legal', srcLabel:'Lei 12.651/2012',
+    unidade:'% da área total da propriedade',
+    freq:'Verificação anual',
+    como:'Verificar status no SICAR (sicar.gov.br) com o CPF/CNPJ da propriedade. Se não regularizado, acionar EMATER ou escritório de CREA.',
+    limite:'Mínimo 20% da área (arts. 12-25) para Cerrado e Mata Atlântica fora da Amazônia',
+    lab:false, mercados:[0,1,2,3]
+  },
+  {
+    id:'l2', tema:'legal', temaLabel:'Conformidade legal',
+    nome:'APP demarcada e preservada',
+    src:'legal', srcLabel:'Lei 12.651/2012',
+    unidade:'metros de faixa preservada por trecho de curso d\'água',
+    freq:'Verificação anual',
+    como:'Verificar no CAR e realizar vistoria de campo. Faixas mínimas: até 10m de largura do curso = 30m de APP; 10–50m = 50m; 50–200m = 100m; 200–600m = 200m; > 600m = 500m (art. 4º).',
+    limite:'Faixa varia por largura do curso d\'água — ver tabela acima (art. 4º)',
+    lab:false, mercados:[0,1,2,3],
+    hasTable: true
+  },
+  {
+    id:'l3', tema:'legal', temaLabel:'Conformidade legal',
+    nome:'CAR — Cadastro Ambiental Rural',
+    src:'legal', srcLabel:'Lei 12.651/2012',
+    unidade:'Status: ativo / pendente / cancelado',
+    freq:'Verificação anual',
+    como:'Acessar sicar.gov.br com CPF/CNPJ. Verificar status e validade. Qualquer irregularidade no CAR reprova em auditoria de certificação.',
+    limite:'Obrigatório e ativo para todas as propriedades rurais (art. 29)',
+    lab:false, mercados:[0,1,2,3]
+  },
+  {
+    id:'c4_ip', tema:'legal', temaLabel:'Conformidade legal',
+    nome:'Plano de Melhoria 4C (IP) documentado',
+    src:'legal', srcLabel:'4C — Código de Conduta',
+    unidade:'Status: documentado / em andamento / não iniciado',
+    freq:'Anual (AU1 e AU2)',
+    como:'Gerado automaticamente pelo portal 4C após auditoria. Registrar ações implementadas e progresso anual. Enviar à CB contratada dentro do prazo.',
+    limite:'Obrigatório para manutenção do certificado 4C por 3 anos',
+    lab:false, mercados:[1,3]
+  },
+  // GESTÃO — ISO 14001
+  {
+    id:'g1', tema:'gestao', temaLabel:'Gestão (ISO/4C)',
+    nome:'Registro de aspectos e impactos ambientais significativos',
+    src:'iso', srcLabel:'ISO 14001:2015',
+    unidade:'Documento atualizado (sim/não)',
+    freq:'Anual (revisão obrigatória)',
+    como:'Elaborar planilha listando cada atividade da fazenda (irrigação, beneficiamento, aplicação de insumos), o aspecto ambiental associado (consumo de água, geração de efluente) e o impacto potencial. Classif. por probabilidade × severidade.',
+    limite:'Obrigatório para certificação ISO 14001 (cláusula 6.1.2). Deve estar atualizado e acessível.',
+    lab:false, mercados:[2,3]
+  },
+  {
+    id:'g2', tema:'gestao', temaLabel:'Gestão (ISO/4C)',
+    nome:'Objetivos e metas ambientais documentados',
+    src:'iso', srcLabel:'ISO 14001:2015',
+    unidade:'Número de objetivos com metas quantitativas e prazo definidos',
+    freq:'Anual (definição) + semestral (acompanhamento)',
+    como:'Definir pelo menos 1 objetivo por tema ambiental relevante (ex.: reduzir consumo de água 10% ao ano). Registrar meta, prazo, responsável e indicador de acompanhamento.',
+    limite:'Mínimo 1 objetivo por aspecto significativo. Metas devem ser mensuráveis (cláusula 6.2).',
+    lab:false, mercados:[2,3]
+  },
+  {
+    id:'g3', tema:'gestao', temaLabel:'Gestão (ISO/4C)',
+    nome:'Não-conformidades e ações corretivas registradas',
+    src:'iso', srcLabel:'ISO 14001:2015',
+    unidade:'Número de NCs abertas × fechadas no ciclo',
+    freq:'Contínua (registrar quando ocorre); revisão anual',
+    como:'Manter registro de qualquer desvio detectado em auditoria interna ou externa (ex.: efluente fora de padrão, área de APP com invasão). Para cada NC: causa raiz, ação corretiva, prazo e evidência de encerramento.',
+    limite:'100% das NCs abertas devem ter plano de ação com prazo. NCs críticas: prazo máximo 30 dias (cláusula 10.2).',
+    lab:false, mercados:[2,3]
+  }
+];
+
+// ── MARKETS DATA ─────────────────────────────────────────────────
+const MARKETS = [
+  {
+    id:0,
+    label:'Perfil A — Mercado nacional',
+    insight:'Para o mercado doméstico, a legislação brasileira é o piso obrigatório. A ABIC adiciona rastreabilidade e pureza valorizadas pelo varejo nacional. Certificação Rainforest não é exigida, mas diferencia nas gôndolas premium.',
+    certs:[
+      {name:'Legislação Brasileira',icon:'⚖',cls:'leg',why:'CAR, APP e Reserva Legal são obrigatórios por lei — independente de qualquer certificação.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'compulsoria',tipoLabel:'Compulsória'},
+      {name:'ABIC — Pureza e Qualidade',icon:'☕',cls:'abic',why:'Garante ausência de impurezas e classifica o café. Exigida por redes de varejo nacionais. Foco em qualidade do produto, não em sustentabilidade ambiental.',tag:'ct-rec',tagLabel:'recomendado',tipo:'qualidade',tipoLabel:'Qualidade'},
+    ],
+    cases:[
+      {name:'Torrefadora regional',certs:'ABIC Pureza + ABIC Qualidade'},
+      {name:'Rede de supermercados',certs:'ABIC Sustentabilidade (rastreabilidade mín. 60% dos blends)'},
+    ],
+    costRange:'R$ 2.000 – 8.000 / ano',
+    phases:[
+      {id:'p1',label:'Fase 1',title:'Conformidade legal obrigatória',sub:'Base mínima que qualquer produtor precisa ter',cost:'R$ 0 – 1.500',cls:'p1',items:[
+        {id:'l1a',title:'CAR ativo no SICAR',how:'Acessar sicar.gov.br e verificar status.',tags:['pt-ob','pt-leg']},
+        {id:'l2a',title:'APP identificada e respeitada',how:'Georreferenciar APPs (margens de rios, nascentes) com técnico.',tags:['pt-ob','pt-leg']},
+        {id:'l3a',title:'Reserva Legal averbada (20%)',how:'Verificar no CAR. Se não, contratar CREA para regularização.',tags:['pt-ob','pt-leg']},
+        {id:'l4a',title:'Receituário agronômico para defensivos',how:'Todo produto aplicado precisa de receituário assinado por engenheiro agrônomo.',tags:['pt-ob','pt-leg']},
+      ]},
+      {id:'p2',label:'Fase 2',title:'Rastreabilidade e qualidade ABIC',sub:'Requisitos para o selo ABIC',cost:'R$ 1.500 – 4.000 / ano',cls:'p2',items:[
+        {id:'a1a',title:'Caderneta de campo com rastreabilidade do grão',how:'Registrar: data, defensivos, colheita, lote e destino.',tags:['pt-abic']},
+        {id:'a2a',title:'Análise sensorial do produto final',how:'Contratar barista certificado para cupping do lote.',tags:['pt-abic']},
+        {id:'a3a',title:'Auditoria ABIC',how:'Programar visita do organismo certificador credenciado ABIC.',tags:['pt-abic']},
+      ]},
+    ]
+  },
+  {
+    id:1,
+    label:'Perfil B — Exportação Europa e EUA',
+    insight:'O comprador europeu exige prova de sustentabilidade — não basta declarar. A Rainforest Alliance é o padrão mais aceito. Quem já cumpre o Código Florestal já atende boa parte dos critérios da RA.',
+    certs:[
+      {name:'Legislação Brasileira',icon:'⚖',cls:'leg',why:'Base obrigatória. Sem regularidade, qualquer certificadora reprova na vistoria.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'compulsoria',tipoLabel:'Compulsória'},
+      {name:'Rainforest Alliance (absorveu UTZ em 2018)',icon:'🌿',cls:'ra',why:'Certificação mais exigida pelos importadores europeus. Foco em conservação de ecossistemas, gestão hídrica e condições de trabalho. Cadeia de custódia rastreia o grão ao consumidor.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'ambiental',tipoLabel:'Ambiental'},
+      {name:'4C (verificação de base)',icon:'✦',cls:'c4',why:'Padrão mínimo de sustentabilidade para entrada em grandes redes. Certificado válido por 3 anos com atualizações anuais (AU1 e AU2). Serve como degrau antes da RA — exigências menores, processo mais acessível.',tag:'ct-rec',tagLabel:'recomendado como entrada',tipo:'gestao',tipoLabel:'Gestão'},
+    ],
+    cases:[
+      {name:'EXPOCACCER (MG)',certs:'~20 certificados: RA, 4C, Orgânico'},
+      {name:'Fazenda Camocim',certs:'BSCA + orgânicos + Rainforest'},
+      {name:'Orfeu Cafés Especiais',certs:'Orgânicos + RA'},
+    ],
+    costRange:'R$ 15.000 – 45.000 adequação + R$ 5.000 – 12.000 / ano',
+    phases:[
+      {id:'p1',label:'Fase 1',title:'Conformidade legal obrigatória',sub:'Pré-requisito para qualquer auditoria externa',cost:'R$ 0 – 3.000',cls:'p1',items:[
+        {id:'l1b',title:'CAR ativo e regular no SICAR',how:'Verificar sicar.gov.br. Se houver passivo, iniciar PRA imediatamente.',tags:['pt-ob','pt-leg']},
+        {id:'l2b',title:'APPs demarcadas e preservadas',how:'Georreferenciamento por técnico credenciado. Prioridade: margens de rios e nascentes.',tags:['pt-ob','pt-leg']},
+        {id:'l3b',title:'Reserva Legal averbada (20%)',how:'Documentação com CREA e averbação em cartório ou via SICAR.',tags:['pt-ob','pt-leg']},
+        {id:'l4b',title:'Outorga de uso da água',how:'Solicitar à ANA ou órgão estadual. Obrigatória para irrigação e beneficiamento acima do limite.',tags:['pt-ob','pt-leg']},
+        {id:'l5b',title:'Licença Ambiental do beneficiamento',how:'Verificar com CETESB/SEMAD se a atividade exige licença.',tags:['pt-ob','pt-leg']},
+      ]},
+      {id:'p2',label:'Fase 2',title:'Adequações estruturais',sub:'Investimentos físicos antes de chamar auditor',cost:'R$ 8.000 – 25.000',cls:'p2',items:[
+        {id:'e1b',title:'Sistema de tratamento de efluentes',how:'Instalar lagoa de sedimentação ou biodigestor.',tags:['pt-ra','pt-leg']},
+        {id:'e2b',title:'Arborização do cafezal',how:'Consórcio com bananeiras, macadâmia ou espécies nativas.',tags:['pt-ra']},
+        {id:'e3b',title:'Análise de solo atualizada (máx. 2 anos)',how:'Laboratório de solos: pH, fósforo, potássio, matéria orgânica.',tags:['pt-ra']},
+      ]},
+      {id:'p2b',label:'Fase 2B',title:'Verificação 4C (opcional)',sub:'Degrau antes da RA — certificado válido por 3 anos',cost:'R$ 2.000 – 5.000',cls:'p2',items:[
+        {id:'c1b',title:'Organizar a Unidade 4C',how:'Identificar todos os produtores e parceiros da cadeia (Parceiros de Negócio) que integrarão a Unidade 4C. Compromisso formal por escrito de todos.',tags:['pt-c4']},
+        {id:'c2b',title:'Autoavaliação de conformidade 4C',how:'Verificar conformidade com o Código de Conduta 4C e identificar não-conformidades antes da auditoria externa. Excluir "Pontos de Controle Maiores" negativos.',tags:['pt-c4']},
+        {id:'c3b',title:'Contratar CB parceira 4C e preencher BPM',how:'Selecionar certificadora credenciada em 4coffees.org. Elaborar o BPM (Mapa de Parceiros de Negócio) — template disponível no portal 4C.',tags:['pt-c4']},
+        {id:'c4b',title:'Auditoria 4C durante a safra',how:'Auditoria obrigatoriamente em campo e durante a época de colheita. CB tem até 60 dias após auditoria para emitir decisão de certificação.',tags:['pt-c4']},
+        {id:'c5b',title:'Elaborar Plano de Melhoria (IP)',how:'Gerado automaticamente pelo portal 4C após a auditoria. Implementar ações ao longo dos 3 anos. Atualizar anualmente via AU1 (ano 1) e AU2 (ano 2).',tags:['pt-c4']},
+      ]},
+      {id:'p3',label:'Fase 3',title:'Certificação Rainforest Alliance',sub:'Processo formal de auditoria',cost:'R$ 4.000 – 10.000 / ano',cls:'p3',items:[
+        {id:'r1b',title:'Plano de gestão ambiental documentado',how:'Documento com riscos ambientais, responsáveis e plano de ação.',tags:['pt-ra']},
+        {id:'r2b',title:'Monitoramento hídrico registrado',how:'Planilha com consumo de água por ciclo de beneficiamento.',tags:['pt-ra']},
+        {id:'r3b',title:'MIP — Manejo Integrado de Pragas',how:'Documento com protocolo MIP e registros de aplicação.',tags:['pt-ra']},
+        {id:'r4b',title:'Auditoria por organismo credenciado RA',how:'Contratar certificadora (ex.: IMAFLORA). Auditoria sem aviso prévio, validade anual.',tags:['pt-ra']},
+      ]},
+      {id:'p4',label:'Fase 4',title:'Manutenção e melhoria contínua',sub:'Renovação anual do selo',cost:'R$ 3.000 – 6.000 / ano',cls:'p4',items:[
+        {id:'m1b',title:'Treinamento anual de trabalhadores',how:'Lista de presença + conteúdo ministrado.',tags:['pt-ra']},
+        {id:'m2b',title:'Indicadores ambientais registrados',how:'Planilha com todos os indicadores desta tela (passo 4).',tags:['pt-ra','pt-iso']},
+        {id:'m3b',title:'Arquivo de documentos (mín. 3 anos)',how:'Laudos, receituários, notas fiscais de EPIs, registros de auditoria.',tags:['pt-iso','pt-leg']},
+      ]},
+    ]
+  },
+  {
+    id:2,
+    label:'Perfil C — Especialidade e leilões',
+    insight:'O comprador de specialty quer história, origem e pontuação sensorial. A BSCA avalia o grão (mín. 80 pts) e a Rainforest atesta a gestão ambiental. Juntas constroem o argumento completo para o prêmio de preço.',
+    certs:[
+      {name:'Legislação Brasileira',icon:'⚖',cls:'leg',why:'Pré-requisito inegociável.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'compulsoria',tipoLabel:'Compulsória'},
+      {name:'BSCA — Brazil Specialty Coffee',icon:'★',cls:'bsca',why:'Avalia qualidade sensorial pelo padrão SCA (mín. 80 pts). Rastreia o grão individualmente com selos numerados. Passaporte para leilões e importadores de specialty.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'qualidade',tipoLabel:'Qualidade'},
+      {name:'Rainforest Alliance',icon:'🌿',cls:'ra',why:'Complementa a BSCA com a dimensão ambiental. Importadores de specialty cada vez mais exigem as duas.',tag:'ct-rec',tagLabel:'fortemente recomendado',tipo:'ambiental',tipoLabel:'Ambiental'},
+      {name:'4C (verificação de base)',icon:'✦',cls:'c4',why:'Padrão mínimo de sustentabilidade. Certificado 3 anos. Pode ser obtido em paralelo à BSCA para abrir mercados que exigem rastreabilidade socioambiental básica.',tag:'ct-opt',tagLabel:'opcional (acesso a mercados)',tipo:'gestao',tipoLabel:'Gestão'},
+      {name:'ISO 14001',icon:'◻',cls:'iso',why:'Agrega valor para compradores institucionais. Demonstra sistema de gestão ambiental formalizado.',tag:'ct-opt',tagLabel:'opcional (diferencial)',tipo:'gestao',tipoLabel:'Gestão'},
+    ],
+    cases:[
+      {name:'Fazenda Camocim',certs:'BSCA + Rainforest + orgânicos'},
+      {name:'Orfeu Cafés Especiais',certs:'BSCA + orgânicos + RA'},
+      {name:'Produtores Matas de Minas',certs:'BSCA + indicação geográfica'},
+    ],
+    costRange:'R$ 20.000 – 65.000 adequação + R$ 8.000 – 18.000 / ano',
+    phases:[
+      {id:'p1',label:'Fase 1',title:'Conformidade legal obrigatória',sub:'Sem passivo ambiental',cost:'R$ 0 – 3.000',cls:'p1',items:[
+        {id:'l1c',title:'CAR, APP e Reserva Legal regularizados',how:'Qualquer irregularidade reprova na auditoria BSCA.',tags:['pt-ob','pt-leg']},
+        {id:'l2c',title:'Outorga de água e licença ambiental',how:'Documentação completa junto à ANA e órgão estadual.',tags:['pt-ob','pt-leg']},
+      ]},
+      {id:'p2',label:'Fase 2',title:'Qualidade sensorial — BSCA',sub:'O grão precisa pontar antes de qualquer outra coisa',cost:'R$ 3.000 – 8.000',cls:'p2',items:[
+        {id:'b1c',title:'Colheita seletiva (somente cereja)',how:'Treinar equipe. É o fator mais determinante da pontuação.',tags:['pt-bsca']},
+        {id:'b2c',title:'Rastreabilidade do grão por lote',how:'Cada lote identificado desde a colheita até o beneficiamento.',tags:['pt-bsca']},
+        {id:'b3c',title:'Avaliação Q-grader (mín. 80 pts SCA)',how:'Contratar Q-grader credenciado pela SCA para cupping oficial.',tags:['pt-bsca']},
+        {id:'b4c',title:'Cadastro na plataforma BSCA',how:'Registro no sistema BSCA. Cada saco recebe selo individual rastreável.',tags:['pt-bsca']},
+      ]},
+      {id:'p3',label:'Fase 3',title:'Gestão ambiental — Rainforest',sub:'Dimensão ambiental para exportação specialty',cost:'R$ 10.000 – 30.000 + auditoria anual',cls:'p3',items:[
+        {id:'r1c',title:'Arborização (vegetação natural ≥ 15%)',how:'Café à sombra melhora pontuação sensorial E atende RA.',tags:['pt-ra']},
+        {id:'r2c',title:'Sistema de tratamento de efluentes',how:'Lagoa de sedimentação é o mínimo. Monitorar pH, temperatura e DBO.',tags:['pt-ra','pt-leg']},
+        {id:'r3c',title:'Plano de gestão ambiental',how:'Documento com objetivos, indicadores e metas anuais.',tags:['pt-ra']},
+        {id:'r4c',title:'Auditoria Rainforest',how:'Via IMAFLORA ou organismo credenciado RA.',tags:['pt-ra']},
+      ]},
+      {id:'p4',label:'Fase 4',title:'Acesso a mercado',sub:'Depois dos selos: como chegar ao comprador certo',cost:'tempo e relacionamento',cls:'p4',items:[
+        {id:'x1c',title:'Participação em leilões BSCA e COE',how:'Inscrever lotes classificados nos concursos anuais.',tags:['pt-bsca']},
+        {id:'x2c',title:'Identidade da fazenda (origem, processo, história)',how:'O importador de specialty compra história. Materiais de comunicação: altitude, variedade, processo.',tags:['pt-bsca']},
+      ]},
+    ]
+  },
+  {
+    id:3,
+    label:'Perfil D — Grandes torrefadores globais',
+    insight:'Nestlé, Starbucks, Illy e JDE exigem múltiplas certificações simultâneas. É o perfil mais complexo, mas de maior volume e estabilidade de contrato. A Daterra e a EXPOCACCER são referências no Brasil.',
+    certs:[
+      {name:'Legislação Brasileira',icon:'⚖',cls:'leg',why:'Base obrigatória.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'compulsoria',tipoLabel:'Compulsória'},
+      {name:'Rainforest Alliance',icon:'🌿',cls:'ra',why:'Padrão ambiental central exigido pela maioria dos grandes torrefadores.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'ambiental',tipoLabel:'Ambiental'},
+      {name:'4C (verificação de base)',icon:'✦',cls:'c4',why:'Base para programas como o Nescafé Plan (Nestlé). Degrau de entrada nos contratos de grande volume.',tag:'ct-ob',tagLabel:'obrigatório',tipo:'gestao',tipoLabel:'Gestão'},
+      {name:'ISO 14001',icon:'◻',cls:'iso',why:'Sistema formal de gestão ambiental. Grandes empresas exigem como evidência de estrutura organizacional.',tag:'ct-rec',tagLabel:'exigido por grandes contratos',tipo:'gestao',tipoLabel:'Gestão'},
+      {name:'C.A.F.E. Practices / AAA Nespresso',icon:'★',cls:'bsca',why:'Programas proprietários com auditorias independentes.',tag:'ct-opt',tagLabel:'dependendo do comprador',tipo:'qualidade',tipoLabel:'Qualidade'},
+    ],
+    cases:[
+      {name:'Daterra (MG)',certs:'ISO 14001 + RA + UTZ + Orgânico + BSCA'},
+      {name:'EXPOCACCER (MG)',certs:'~20 certificados: 4C, RA, Fairtrade, Orgânico, ISO...'},
+      {name:'Fazenda Camocim',certs:'BSCA + RA + múltiplos orgânicos'},
+    ],
+    costRange:'R$ 60.000 – 200.000+ adequação + R$ 20.000 – 50.000 / ano',
+    phases:[
+      {id:'p1',label:'Fase 1',title:'Conformidade legal completa',sub:'Auditores de grandes empresas são rigorosos',cost:'R$ 0 – 5.000',cls:'p1',items:[
+        {id:'l1d',title:'CAR, APP, RL e todas as licenças regularizadas',how:'Contratar escritório especializado para due diligence ambiental completa.',tags:['pt-ob','pt-leg']},
+        {id:'l2d',title:'Documentação trabalhista e de segurança',how:'Contratos formais, PPRA, PCMSO. Grandes empresas auditam legislação trabalhista também.',tags:['pt-ob','pt-leg']},
+        {id:'l3d',title:'Outorga de água e licenças completas',how:'Cadastro junto a todos os órgãos reguladores (ANA, ANVISA, MAPA, ambiental estadual).',tags:['pt-ob','pt-leg']},
+      ]},
+      {id:'p2',label:'Fase 2',title:'Estrutura física e SGA',sub:'Investimentos antes de qualquer auditoria',cost:'R$ 30.000 – 100.000',cls:'p2',items:[
+        {id:'e1d',title:'Tratamento de efluentes com monitoramento',how:'Lagoa + medição periódica de pH e DBO. Laudo laboratorial anual.',tags:['pt-ra','pt-iso','pt-leg']},
+        {id:'e2d',title:'Arborização completa (vegetação natural ≥ 15%)',how:'Projeto técnico por engenheiro agrônomo.',tags:['pt-ra']},
+        {id:'e3d',title:'Sistema de Gestão Ambiental ISO 14001',how:'Contratar consultoria para implementação do SGA.',tags:['pt-iso']},
+        {id:'e4d',title:'Rastreabilidade digital de toda a produção',how:'Sistema informatizado de cadeia de custódia (ERP rural ou plataforma RA).',tags:['pt-ra','pt-c4']},
+      ]},
+      {id:'p3',label:'Fase 3',title:'Certificações simultâneas',sub:'Obter múltiplos selos em paralelo',cost:'R$ 15.000 – 40.000 / ano',cls:'p3',items:[
+        {id:'c1d',title:'Verificação 4C',how:'Contato com 4C Services GmbH. Padrão menos exigente — bom ponto de partida.',tags:['pt-c4']},
+        {id:'c2d',title:'Certificação Rainforest Alliance',how:'Via IMAFLORA. Auditoria sem aviso prévio.',tags:['pt-ra']},
+        {id:'c3d',title:'ISO 14001 — certificação do SGA',how:'Via Bureau Veritas, SGS ou DNV. Requer SGA funcionando por pelo menos 3 meses.',tags:['pt-iso']},
+        {id:'c4d',title:'C.A.F.E. Practices ou AAA (se aplicável)',how:'Contato direto com Starbucks ou Nestlé. Programas por convite.',tags:['pt-bsca']},
+      ]},
+      {id:'p4',label:'Fase 4',title:'Gestão de múltiplas certificações',sub:'O desafio de quem tem 10+ selos',cost:'Estrutura interna dedicada',cls:'p4',items:[
+        {id:'m1d',title:'Calendário de auditorias integrado',how:'Diferentes certificadoras têm ciclos distintos. Criar calendário anual.',tags:['pt-ra','pt-iso']},
+        {id:'m2d',title:'Responsável técnico dedicado',how:'Grandes fazendas têm analista de sustentabilidade. Para médios, o técnico agrícola pode acumular.',tags:['pt-iso']},
+        {id:'m3d',title:'Relatório de sustentabilidade anual',how:'Consolida indicadores de todas as certificações. Ferramenta de negociação com compradores.',tags:['pt-iso','pt-ra']},
+      ]},
+    ]
+  }
+];
+
+// ── NAVIGATION ───────────────────────────────────────────────────
+function selectMarket(idx) {
+  selectedMarket = idx;
+  document.querySelectorAll('.market-card').forEach((c,i) => c.classList.toggle('selected', i===idx));
+  document.getElementById('btn1').classList.add('enabled');
+}
+
+function goTo1() { showScreen('s1',1); }
+function goTo2() {
+  if(selectedMarket===null) return;
+  showScreen('s2',2); renderScreen2();
+}
+function goTo3() { showScreen('s3',3); s3checked={}; openPhases={}; MARKETS[selectedMarket].phases.forEach(p=>openPhases[p.id]=true); renderScreen3(); }
+function goTo4() { showScreen('s4',4); renderScreen4(); }
+
+function showScreen(id, step) {
+  ['s1','s2','s3','s4'].forEach(s => document.getElementById(s).classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  setNav(step);
+  window.scrollTo(0,0);
+}
+
+function setNav(step) {
+  [1,2,3,4].forEach(n => {
+    const dot = document.getElementById('nd'+n);
+    const lbl = document.getElementById('nl'+n);
+    dot.className = 'nav-dot'+(n<step?' done':n===step?' active':'');
+    lbl.className = 'nav-label'+(n===step?' active':'');
+    dot.textContent = n<step ? '✓' : n;
+  });
+}
+
+// ── SCREEN 2 ─────────────────────────────────────────────────────
+function renderScreen2() {
+  const m = MARKETS[selectedMarket];
+  document.getElementById('s2-context').innerHTML = `
+    <p class="s2-market-label">mercado selecionado</p>
+    <p class="s2-market-name">${m.label}</p>
+    <p class="s2-insight">${m.insight}</p>`;
+  document.getElementById('cert-list').innerHTML = m.certs.map(c=>`
+    <div class="cert-card">
+      <div class="cert-icon ${c.cls}">${c.icon}</div>
+      <div class="cert-body">
+        <p class="cert-name">${c.name}</p>
+        <p class="cert-why">${c.why}</p>
+        <div class="cert-tags">
+          <span class="cert-tag ${c.tag}">${c.tagLabel}</span>
+          ${c.tipo ? `<span class="cert-tipo-badge ct-tipo-${c.tipo}">${c.tipoLabel}</span>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('real-cases').innerHTML = `
+    <p class="real-cases-title">Casos reais no Brasil</p>
+    ${m.cases.map(c=>`
+      <div class="case-row">
+        <span class="case-name">${c.name}</span>
+        <span class="case-certs">${c.certs}</span>
+      </div>`).join('')}`;
+}
+
+// ── SCREEN 3 ─────────────────────────────────────────────────────
+function togglePhase(id) {
+  openPhases[id]=!openPhases[id];
+  document.getElementById('pitems-'+id).classList.toggle('open',openPhases[id]);
+  document.getElementById('pchv-'+id).style.transform=openPhases[id]?'rotate(180deg)':'';
+}
+function togglePItem(id) {
+  s3checked[id]=!s3checked[id];
+  updateS3Stats();
+  const el=document.getElementById('prow-'+id);
+  const chk=document.getElementById('pchk-'+id);
+  if(el) el.classList.toggle('done',!!s3checked[id]);
+  if(chk){chk.classList.toggle('checked',!!s3checked[id]);chk.textContent=s3checked[id]?'✓':'';}
+}
+function updateS3Stats() {
+  const m=MARKETS[selectedMarket];
+  const all=m.phases.flatMap(p=>p.items);
+  const total=all.length, done=all.filter(i=>s3checked[i.id]).length;
+  const pct=total?Math.round(done/total*100):0;
+  const p1=m.phases[0].items, p1done=p1.filter(i=>s3checked[i.id]).length;
+  document.getElementById('s3-bar').style.width=pct+'%';
+  document.getElementById('s3-prog-label').textContent=`${done} de ${total} itens concluídos — ${pct}%`;
+  document.getElementById('s3-stats').innerHTML=`
+    <div class="s3-stat"><p class="s3-stat-label">concluídos</p><p class="s3-stat-val">${done}</p><p class="s3-stat-sub">de ${total} itens</p></div>
+    <div class="s3-stat"><p class="s3-stat-label">base legal</p><p class="s3-stat-val">${p1done}</p><p class="s3-stat-sub">de ${p1.length} obrigatórios</p></div>
+    <div class="s3-stat"><p class="s3-stat-label">progresso</p><p class="s3-stat-val">${pct}%</p><p class="s3-stat-sub">${p1done<p1.length?(p1.length-p1done)+' pendentes':'✓ base legal ok'}</p></div>`;
+}
+function renderScreen3() {
+  const m=MARKETS[selectedMarket];
+  document.getElementById('cost-total').textContent='Investimento estimado: '+m.costRange;
+  const tl=t=>({'pt-ob':'obrigatório','pt-leg':'Legislação','pt-ra':'Rainforest','pt-iso':'ISO 14001','pt-abic':'ABIC','pt-bsca':'BSCA','pt-c4':'4C'}[t]||t);
+  document.getElementById('phases').innerHTML=m.phases.map(ph=>`
+    <div class="phase ${ph.cls}" id="phase-${ph.id}">
+      <div class="phase-header" onclick="togglePhase('${ph.id}')">
+        <div class="phase-num">${ph.label.replace('Fase ','')}</div>
+        <div class="phase-meta"><p class="phase-title">${ph.title}</p><p class="phase-sub">${ph.sub}</p></div>
+        <div class="phase-cost">${ph.cost}</div>
+        <span class="chevron" id="pchv-${ph.id}" style="transform:rotate(180deg);margin-left:8px">▾</span>
+      </div>
+      <div class="phase-items open" id="pitems-${ph.id}">
+        ${ph.items.map(item=>`
+          <div class="pitem" id="prow-${item.id}">
+            <div class="pchk" id="pchk-${item.id}" onclick="togglePItem('${item.id}')"></div>
+            <div class="pitem-body">
+              <p class="pitem-title">${item.title}</p>
+              <p class="pitem-how">${item.how}</p>
+              <div class="pitem-tags">${item.tags.map(t=>`<span class="ptag ${t}">${tl(t)}</span>`).join('')}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+  updateS3Stats();
+}
+
+// ── SCREEN 4 — INDICADORES ───────────────────────────────────────
+function renderScreen4() {
+  const m = MARKETS[selectedMarket];
+  const relevantInds = ALL_INDICATORS.filter(ind => ind.mercados.includes(selectedMarket));
+
+  document.getElementById('s4-banner').innerHTML = `
+    <div>
+      <p class="s4-market-banner-label">mercado selecionado</p>
+      <p class="s4-market-banner-name">${m.label}</p>
+    </div>
+    <span class="s4-market-banner-count">${relevantInds.length} indicadores aplicáveis</span>`;
+
+  const temas = ['todos', ...new Set(relevantInds.map(i=>i.tema))];
+  const temaLabels = {todos:'Todos', vegetacao:'Vegetação', agua:'Água', efluentes:'Efluentes', insumos:'Insumos', energia:'Energia', legal:'Conformidade legal', c4:'4C', gestao:'Gestão (ISO/4C)'};
+  document.getElementById('s4-filters').innerHTML = temas.map(t=>`
+    <button class="s4-filter ${t==='todos'?'active':''}" onclick="filterIndicators('${t}')">${temaLabels[t]||t}</button>`).join('');
+
+  renderIndicatorCards(relevantInds, 'todos');
+  activeFilter = 'todos';
+}
+
+function filterIndicators(tema) {
+  activeFilter = tema;
+  document.querySelectorAll('.s4-filter').forEach(b => b.classList.toggle('active', b.textContent.includes(tema) || (tema==='todos' && b.textContent==='Todos')));
+  const relevantInds = ALL_INDICATORS.filter(ind => ind.mercados.includes(selectedMarket));
+  renderIndicatorCards(relevantInds, tema);
+}
+
+function renderIndicatorCards(inds, tema) {
+  const filtered = tema==='todos' ? inds : inds.filter(i=>i.tema===tema);
+  const appTable = `
+    <table class="app-table">
+      <tr><th>Largura do curso d'água</th><th>Faixa mínima de APP</th></tr>
+      <tr><td>Até 10 m</td><td>30 m</td></tr>
+      <tr><td>10 a 50 m</td><td>50 m</td></tr>
+      <tr><td>50 a 200 m</td><td>100 m</td></tr>
+      <tr><td>200 a 600 m</td><td>200 m</td></tr>
+      <tr><td>Acima de 600 m</td><td>500 m</td></tr>
+    </table>`;
+
+  document.getElementById('s4-grid').innerHTML = filtered.map(ind=>`
+    <div class="ind-card src-${ind.src}">
+      <div class="ind-header">
+        <p class="ind-name">${ind.nome}</p>
+        <span class="ind-src-badge">${ind.srcLabel}</span>
+      </div>
+      <div class="ind-rows">
+        <div class="ind-row">
+          <span class="ind-row-label">Unidade</span>
+          <span class="ind-row-val">${ind.unidade}</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-row-label">Frequência</span>
+          <span class="ind-row-val">${ind.freq}</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-row-label">Como medir</span>
+          <span class="ind-row-val">${ind.como}</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-row-label">Limite/meta</span>
+          <span class="ind-row-val limit">${ind.limite}</span>
+        </div>
+        ${ind.hasTable ? '<div class="ind-row"><span class="ind-row-label"></span><span class="ind-row-val">'+appTable+'</span></div>' : ''}
+      </div>
+      ${ind.lab ? `<div class="ind-lab-warn"><span class="ind-lab-warn-icon">⚠</span><span class="ind-lab-warn-text">Requer laboratório credenciado pelo INMETRO — contatar EMATER ou SEBRAE</span></div>` : ''}
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
